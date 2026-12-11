@@ -1,0 +1,8 @@
+# Client officiel de l'API Groq (le LLM)
+groq
+# Validation du JSON renvoyé par le LLM
+pydantic
+# Lecture de la clé API dans le fichier .env
+python-dotenv
+# Tests automatiques
+pytest
