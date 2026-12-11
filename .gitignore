@@ -1,0 +1,19 @@
+# Secrets : la clé API Groq ne doit JAMAIS aller sur GitHub
+.env
+
+# Paramètres locaux de Claude Code (propres à mon PC)
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Éditeur / système
+.vscode/
+Thumbs.db
+
+# Contexte personnel (nom, école, candidature) : reste sur mon PC uniquement
+CLAUDE.md
