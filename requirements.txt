@@ -4,5 +4,8 @@ groq
 pydantic
 # Lecture de la clé API dans le fichier .env
 python-dotenv
+# Embeddings sur CPU (sans PyTorch) et calculs de vecteurs
+fastembed
+numpy
 # Tests automatiques
 pytest
