@@ -34,3 +34,21 @@ class GroqLLM:
             response_format={"type": "json_object"} if json_mode else None,
         )
         return response.choices[0].message.content or ""
+
+    def chat(self, messages: list[dict], tools: list[dict] | None = None) -> dict:
+        """Une étape de conversation avec outils (tool calling), utilisée par l'agent.
+
+        Renvoie un dictionnaire simple (et pas l'objet Groq) pour que les tests
+        puissent facilement imiter cette méthode :
+        {"content": texte ou None, "tool_calls": [{"id", "name", "arguments"}]}
+        """
+        extra = {"tools": tools, "tool_choice": "auto"} if tools else {}  # "auto" : le LLM décide
+        response = self.client.chat.completions.create(
+            model=self.model, messages=messages, temperature=0, max_tokens=4000, **extra
+        )
+        message = response.choices[0].message
+        calls = [
+            {"id": c.id, "name": c.function.name, "arguments": c.function.arguments}
+            for c in (message.tool_calls or [])
+        ]
+        return {"content": message.content, "tool_calls": calls}
