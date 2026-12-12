@@ -25,9 +25,14 @@ Vocabulaire important :
 Utilise les outils pour obtenir les informations : n'invente jamais un résultat.
 Si une partie de la demande n'a pas été obtenue avec un outil, appelle l'outil correspondant avant de répondre.
 Quand tu as assez d'informations, réponds en français, de façon courte et structurée :
-- exigences avec défaut : id, type de défaut, reformulation proposée ;
-- contradictions : paire d'exigences et explication ;
+- exigences avec défaut : id, texte original, type de défaut, proposition de reformulation ;
+- contradictions : paire d'exigences, texte original des deux exigences, explication ;
 - anomalies : groupes et résumé.
+
+Texte original et proposition :
+- le « texte original » est l'exigence telle qu'elle est écrite dans les données : recopie-le exactement ;
+- la « proposition » est une reformulation inventée par un outil : présente-la toujours comme une proposition ;
+- pour expliquer une contradiction, utilise UNIQUEMENT les textes originaux, jamais une proposition.
 Ne parle que de ce que l'utilisateur a demandé."""
 
 # Description des outils au format attendu par l'API (format « OpenAI », aussi utilisé par Groq).
@@ -84,12 +89,18 @@ class Agent:
             if c.statut == "ok":
                 nb_ok += 1
             else:  # on ne renvoie que l'utile : moins de texte = moins de tokens
-                defauts.append({"id": c.id, "type": c.type_defaut, "explication": c.explication,
-                                "reformulation": c.reformulation})
+                defauts.append({"id": c.id, "texte_original": r["texte"], "type": c.type_defaut,
+                                "explication": c.explication, "proposition_reformulation": c.reformulation})
         return {"nb_verifiees": len(reqs), "nb_ok": nb_ok, "defauts": defauts}
 
     def find_conflicts(self, fonction: str | None = None) -> dict:
-        return {"contradictions": find_conflicts(self.llm, self._embedder(), fonction)}
+        conflicts = find_conflicts(self.llm, self._embedder(), fonction)
+        # On ajoute le texte original des deux exigences : le LLM s'appuie dessus, pas sur une reformulation.
+        textes = {r["id"]: r["texte"] for r in load_requirements()}
+        for c in conflicts:
+            c["texte_original_a"] = textes[c["exigence_a"]]
+            c["texte_original_b"] = textes[c["exigence_b"]]
+        return {"contradictions": conflicts}
 
     def group_issues(self) -> dict:
         return {"groupes": group_issues(self.llm, self._embedder(ISSUES_MODEL))}

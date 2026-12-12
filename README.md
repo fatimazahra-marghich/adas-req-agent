@@ -67,6 +67,7 @@ Quelques choix expliqués :
 - **Embeddings avant le LLM** : avec 1 000 exigences il y aurait ~500 000 paires ; les embeddings gardent seulement les paires qui parlent du même sujet. Ils tournent sur CPU avec `fastembed` (sans GPU, sans PyTorch).
 - **Average linkage** : on fusionne deux groupes si leur similarité *moyenne* dépasse le seuil ; cela évite l'« effet chaîne » où une seule paire proche colle deux groupes différents.
 - **Défaut ≠ anomalie dans le prompt de l'agent** : au premier essai, l'agent confondait les deux et inventait une section « anomalies ». Préciser ce vocabulaire dans le prompt a corrigé le problème.
+- **Texte original ≠ proposition** : dans un essai, l'agent a expliqué une contradiction avec sa *propre reformulation* d'AEB-09 (« dès que le conducteur freine »), alors que l'exigence originale dit seulement « se désactiver automatiquement ». Les outils renvoient maintenant le texte original, et le prompt impose de le citer et de n'expliquer les contradictions qu'à partir des textes originaux.
 
 ## Structure
 
@@ -79,7 +80,7 @@ src/conflicts.py
 src/issues.py
 src/agent.py
 evaluate.py
-tests/                   26 tests avec LLM et embeddings simulés (sans clé API)
+tests/                   27 tests avec LLM et embeddings simulés (sans clé API)
 results/evaluation.md    résultats de l'évaluation
 ```
 
@@ -132,7 +133,8 @@ Ce que montrent les erreurs :
 - **La vérité terrain est un jugement** : « floue » et « non testable » se recouvrent parfois, et une exigence « ok » peut être jugée incomplète par un expert.
 - **Résultats non parfaitement reproductibles** : le LLM varie un peu d'un lancement à l'autre.
 - **Dépendance à une API externe** (Groq, offre gratuite) : limites de débit, modèles qui peuvent disparaître (cela est arrivé pendant le projet).
-- Le LLM peut **inventer des valeurs** dans ses reformulations (ex. « 4 m/s² ») : elles doivent être validées par un ingénieur.
+- Le LLM peut **inventer des valeurs** dans ses reformulations (ex. « 4 m/s² ») : elles doivent être validées par un ingénieur. C'est pourquoi l'agent les présente comme des « propositions », à côté du texte original.
+- La **réponse finale de l'agent** reformule les résultats des outils : elle peut ajouter de petits détails absents des données (ex. « empêchant l'analyse post-événement ») ou interpréter la demande différemment d'un lancement à l'autre (toutes les anomalies, ou seulement celles de l'AEB).
 
 ## Pistes d'amélioration
 

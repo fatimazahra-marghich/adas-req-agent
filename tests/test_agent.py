@@ -66,6 +66,19 @@ def test_mauvais_arguments_ne_plantent_pas():
     assert "erreur" in agent.llm.seen_messages[-1][-1]["content"]
 
 
+def test_check_requirement_renvoie_texte_original_et_proposition():
+    class CheckLLM:
+        def complete(self, system, user, json_mode=False):
+            return json.dumps({"id": "AEB-09", "statut": "defaut", "type_defaut": "incomplete",
+                               "explication": "condition manquante",
+                               "reformulation": "PROPOSITION INVENTEE", "cas_de_test": ["test"]})
+
+    result = Agent(CheckLLM()).check_requirement(requirement_id="AEB-09")
+    defaut = result["defauts"][0]
+    assert defaut["texte_original"] == "Le système AEB doit se désactiver automatiquement."
+    assert defaut["proposition_reformulation"] == "PROPOSITION INVENTEE"
+
+
 def test_boucle_limitee():
     # Le LLM demande des outils sans jamais s'arrêter : l'agent coupe après max_steps.
     replies = [tool_call("group_issues", {}, f"c{i}") for i in range(3)] + [answer("réponse forcée")]
