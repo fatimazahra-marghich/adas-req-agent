@@ -1,0 +1,170 @@
+[
+  {
+    "A_defauts": {
+      "tp": 9,
+      "fp": 5,
+      "fn": 0,
+      "precision": 0.64,
+      "rappel": 1.0,
+      "f1": 0.78,
+      "nb_exigences": 27,
+      "type_correct": "8/9",
+      "erreurs": [
+        "AEB-03 : défaut bien vu, mais type « non_testable » au lieu de « floue »",
+        "ACC-03 : fausse alerte (« incomplete ») alors que l'exigence est ok",
+        "ACC-10 : fausse alerte (« incomplete ») alors que l'exigence est ok",
+        "LKA-02 : fausse alerte (« non_testable ») alors que l'exigence est ok",
+        "LKA-03 : fausse alerte (« incomplete ») alors que l'exigence est ok",
+        "LKA-05 : fausse alerte (« non_testable ») alors que l'exigence est ok"
+      ]
+    },
+    "B_contradictions": {
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.6,
+      "rappel": 1.0,
+      "f1": 0.75,
+      "erreurs": [
+        "LKA-01 / LKA-02 : fausse contradiction",
+        "AEB-03 / AEB-09 : fausse contradiction"
+      ]
+    },
+    "C_anomalies": {
+      "tp": 15,
+      "fp": 11,
+      "fn": 2,
+      "precision": 0.58,
+      "rappel": 0.88,
+      "f1": 0.7,
+      "groupes_parfaits": "5/9",
+      "erreurs": [
+        "ISS-02 et ISS-06 regroupées à tort (G2 ≠ G5)",
+        "ISS-02 et ISS-12 regroupées à tort (G2 ≠ G5)",
+        "ISS-02 et ISS-19 regroupées à tort (G2 ≠ G8)",
+        "ISS-03 et ISS-15 séparées à tort (même groupe G3)",
+        "ISS-06 et ISS-08 regroupées à tort (G5 ≠ G2)",
+        "ISS-06 et ISS-14 regroupées à tort (G5 ≠ G2)",
+        "ISS-06 et ISS-19 regroupées à tort (G5 ≠ G8)",
+        "ISS-08 et ISS-12 regroupées à tort (G2 ≠ G5)",
+        "ISS-08 et ISS-19 regroupées à tort (G2 ≠ G8)",
+        "ISS-09 et ISS-15 séparées à tort (même groupe G3)",
+        "ISS-12 et ISS-14 regroupées à tort (G5 ≠ G2)",
+        "ISS-12 et ISS-19 regroupées à tort (G5 ≠ G8)",
+        "ISS-14 et ISS-19 regroupées à tort (G2 ≠ G8)"
+      ]
+    }
+  },
+  {
+    "A_defauts": {
+      "tp": 9,
+      "fp": 5,
+      "fn": 0,
+      "precision": 0.64,
+      "rappel": 1.0,
+      "f1": 0.78,
+      "nb_exigences": 27,
+      "type_correct": "8/9",
+      "erreurs": [
+        "AEB-02 : fausse alerte (« incomplete ») alors que l'exigence est ok",
+        "AEB-03 : défaut bien vu, mais type « non_testable » au lieu de « floue »",
+        "ACC-03 : fausse alerte (« incomplete ») alors que l'exigence est ok",
+        "ACC-10 : fausse alerte (« incomplete ») alors que l'exigence est ok",
+        "LKA-02 : fausse alerte (« non_testable ») alors que l'exigence est ok",
+        "LKA-03 : fausse alerte (« incomplete ») alors que l'exigence est ok"
+      ]
+    },
+    "B_contradictions": {
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.6,
+      "rappel": 1.0,
+      "f1": 0.75,
+      "erreurs": [
+        "LKA-01 / LKA-02 : fausse contradiction",
+        "AEB-03 / AEB-09 : fausse contradiction"
+      ]
+    },
+    "C_anomalies": {
+      "tp": 15,
+      "fp": 11,
+      "fn": 2,
+      "precision": 0.58,
+      "rappel": 0.88,
+      "f1": 0.7,
+      "groupes_parfaits": "5/9",
+      "erreurs": [
+        "ISS-02 et ISS-06 regroupées à tort (G2 ≠ G5)",
+        "ISS-02 et ISS-12 regroupées à tort (G2 ≠ G5)",
+        "ISS-02 et ISS-19 regroupées à tort (G2 ≠ G8)",
+        "ISS-03 et ISS-15 séparées à tort (même groupe G3)",
+        "ISS-06 et ISS-08 regroupées à tort (G5 ≠ G2)",
+        "ISS-06 et ISS-14 regroupées à tort (G5 ≠ G2)",
+        "ISS-06 et ISS-19 regroupées à tort (G5 ≠ G8)",
+        "ISS-08 et ISS-12 regroupées à tort (G2 ≠ G5)",
+        "ISS-08 et ISS-19 regroupées à tort (G2 ≠ G8)",
+        "ISS-09 et ISS-15 séparées à tort (même groupe G3)",
+        "ISS-12 et ISS-14 regroupées à tort (G5 ≠ G2)",
+        "ISS-12 et ISS-19 regroupées à tort (G5 ≠ G8)",
+        "ISS-14 et ISS-19 regroupées à tort (G2 ≠ G8)"
+      ]
+    }
+  },
+  {
+    "A_defauts": {
+      "tp": 9,
+      "fp": 6,
+      "fn": 0,
+      "precision": 0.6,
+      "rappel": 1.0,
+      "f1": 0.75,
+      "nb_exigences": 27,
+      "type_correct": "9/9",
+      "erreurs": [
+        "ACC-02 : fausse alerte (« incomplete ») alors que l'exigence est ok",
+        "ACC-03 : fausse alerte (« incomplete ») alors que l'exigence est ok",
+        "ACC-10 : fausse alerte (« incomplete ») alors que l'exigence est ok",
+        "LKA-02 : fausse alerte (« non_testable ») alors que l'exigence est ok",
+        "LKA-03 : fausse alerte (« incomplete ») alors que l'exigence est ok",
+        "LKA-05 : fausse alerte (« non_testable ») alors que l'exigence est ok"
+      ]
+    },
+    "B_contradictions": {
+      "tp": 3,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.6,
+      "rappel": 1.0,
+      "f1": 0.75,
+      "erreurs": [
+        "LKA-01 / LKA-02 : fausse contradiction",
+        "AEB-03 / AEB-09 : fausse contradiction"
+      ]
+    },
+    "C_anomalies": {
+      "tp": 15,
+      "fp": 11,
+      "fn": 2,
+      "precision": 0.58,
+      "rappel": 0.88,
+      "f1": 0.7,
+      "groupes_parfaits": "5/9",
+      "erreurs": [
+        "ISS-02 et ISS-06 regroupées à tort (G2 ≠ G5)",
+        "ISS-02 et ISS-12 regroupées à tort (G2 ≠ G5)",
+        "ISS-02 et ISS-19 regroupées à tort (G2 ≠ G8)",
+        "ISS-03 et ISS-15 séparées à tort (même groupe G3)",
+        "ISS-06 et ISS-08 regroupées à tort (G5 ≠ G2)",
+        "ISS-06 et ISS-14 regroupées à tort (G5 ≠ G2)",
+        "ISS-06 et ISS-19 regroupées à tort (G5 ≠ G8)",
+        "ISS-08 et ISS-12 regroupées à tort (G2 ≠ G5)",
+        "ISS-08 et ISS-19 regroupées à tort (G2 ≠ G8)",
+        "ISS-09 et ISS-15 séparées à tort (même groupe G3)",
+        "ISS-12 et ISS-14 regroupées à tort (G5 ≠ G2)",
+        "ISS-12 et ISS-19 regroupées à tort (G5 ≠ G8)",
+        "ISS-14 et ISS-19 regroupées à tort (G2 ≠ G8)"
+      ]
+    }
+  }
+]
