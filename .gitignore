@@ -19,3 +19,8 @@ Thumbs.db
 
 # Contexte personnel (nom, école, candidature) : reste sur mon PC uniquement
 CLAUDE.md
+
+# Sorties intermédiaires (régénérées à chaque lancement) ; seuls les résultats de l'évaluation sont publiés
+results/checks.json
+results/conflicts.json
+results/issue_groups.json
